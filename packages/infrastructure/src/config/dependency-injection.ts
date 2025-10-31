@@ -1,4 +1,4 @@
-import { container } from 'tsyringe';
+import { container as globalContainer, DependencyContainer } from 'tsyringe';
 import { CommandBus, QueryBus, EventBus } from '@domusjs/core';
 import { Logger } from '@domusjs/core';
 
@@ -8,6 +8,7 @@ import { InMemoryEventBus } from '../bus/event-bus/in-memory-event-bus';
 import { PinoLogger } from '../logger/pino-logger';
 
 export interface DomusOverrides {
+  container?: DependencyContainer;
   commandBus?: CommandBus;
   queryBus?: QueryBus;
   eventBus?: EventBus;
@@ -15,23 +16,26 @@ export interface DomusOverrides {
 }
 
 export function registerDomusCore(overrides: DomusOverrides = {}): void {
+
+  const ioContainer = overrides.container || globalContainer;
+
   // CommandBus
-  container.register<CommandBus>('CommandBus', {
+  ioContainer.register<CommandBus>('CommandBus', {
     useValue: overrides.commandBus ?? new InMemoryCommandBus(),
   });
 
   // QueryBus
-  container.register<QueryBus>('QueryBus', {
+  ioContainer.register<QueryBus>('QueryBus', {
     useValue: overrides.queryBus ?? new InMemoryQueryBus(),
   });
 
   // EventBus
-  container.register<EventBus>('EventBus', {
+  ioContainer.register<EventBus>('EventBus', {
     useValue: overrides.eventBus ?? new InMemoryEventBus(),
   });
 
   // Logger
-  container.register<Logger>('Logger', {
+  ioContainer.register<Logger>('Logger', {
     useValue: overrides.logger ?? new PinoLogger(),
   });
 }
