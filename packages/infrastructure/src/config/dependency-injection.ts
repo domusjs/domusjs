@@ -16,7 +16,6 @@ export interface DomusOverrides {
 }
 
 export function registerDomusCore(overrides: DomusOverrides = {}): void {
-
   const ioContainer = overrides.container || globalContainer;
 
   // CommandBus
