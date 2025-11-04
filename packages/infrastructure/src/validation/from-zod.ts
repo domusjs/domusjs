@@ -1,7 +1,7 @@
-import { ZodSchema } from 'zod';
+import { ZodType } from 'zod';
 import { ValidationError } from '@domusjs/core';
 
-export function fromZod<T>(schema: ZodSchema<T>) {
+export function fromZod<T>(schema: ZodType<T>) {
   return {
     validate: (input: unknown): T => {
       const result = schema.safeParse(input);
